@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cátedra de Orientación Vocacional y Ocupacional</title>
+  <meta name="claude:search"
+    content="Guía visual de la Cátedra de Orientación Vocacional y Ocupacional de la Facultad de Psicología de la UBA. Cuatro tarjetas de colores suaves (materia electiva, práctica profesional, investigación, actividades) que abren ventanas con la información de cada espacio. Estilo editorial fresco y juvenil, pensado para estudiantes y para el celular.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400..700&display=swap"
+    rel="stylesheet">
+  <style>
+    /* ============ COLORES Y TIPOGRAFÍA (se cambian acá) ============ */
+    :root {
+      --fondo: #f5f0e8;
+      --texto: #332d3a;
+      --suave: #6e6578;
+      --chip: rgba(255, 255, 255, .7);
+      --lavanda: #e9dfff;
+      --lavanda-f: #c4b0f5;
+      --coral: #ffdcd3;
+      --coral-f: #ff9c85;
+      --manteca: #fff0b8;
+      --manteca-f: #ffd95c;
+      --menta: #d5efe1;
+      --menta-f: #8fd6b0;
+      --celeste: #d9ecf8;
+      --celeste-f: #9dd0f0;
+      --titulos: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      --cuerpo: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color-scheme: light;
+    }
+
+    /* ============ BASE ============ */
+    :root {
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    body {
+      margin: 0;
+      background: var(--fondo);
+      color: var(--texto);
+      font: 1.0625rem/1.65 var(--cuerpo);
+      -webkit-text-size-adjust: 100%;
+    }
+
+    main {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 1.5rem 1.1rem 4rem;
+    }
+
+    /* ============ ENCABEZADO ============ */
+    header {
+      position: relative;
+      padding: 5.5rem 0 2.25rem;
+    }
+
+    .formas {
+      position: absolute;
+      top: .25rem;
+      right: 0;
+      width: 9rem;
+      height: 5rem;
+      pointer-events: none;
+    }
+
+    .formas span {
+      position: absolute;
+      display: block;
+    }
+
+    .formas .f1 {
+      right: 0;
+      top: 0;
+      width: 3.4rem;
+      height: 3.4rem;
+      border-radius: 50%;
+      background: var(--coral-f);
+    }
+
+    .formas .f2 {
+      right: 4.2rem;
+      top: 1.4rem;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: .7rem;
+      background: var(--lavanda-f);
+      transform: rotate(14deg);
+    }
+
+    .formas .f3 {
+      right: 2.6rem;
+      top: -.2rem;
+      width: 2.6rem;
+      height: 1.3rem;
+      border-radius: 1.3rem 1.3rem 0 0;
+      background: var(--manteca-f);
+      transform: rotate(-12deg);
+    }
+
+    .catedra {
+      display: inline-block;
+      margin: 0 0 1rem;
+      padding: .3rem .85rem;
+      border-radius: 99px;
+      background: var(--menta);
+      font: 600 .95rem/1.4 var(--cuerpo);
+      transform: rotate(-2deg);
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font: 800 clamp(2.5rem, 12.5vw, 4.4rem)/1 var(--titulos);
+      letter-spacing: -.035em;
+      text-wrap: balance;
+      overflow-wrap: break-word;
+    }
+
+    .facultad {
+      margin: 0 0 1.5rem;
+      color: var(--suave);
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .intro {
+      margin: 0;
+      max-width: 34rem;
+      font-size: 1.15rem;
+    }
+
+    /* ============ COLOR Y FORMA POR ESPACIO (se asigna con data-c="1" a "5") ============ */
+    [data-c="1"] {
+      --bloque: var(--lavanda);
+      --fuerte: var(--lavanda-f);
+    }
+
+    [data-c="2"] {
+      --bloque: var(--coral);
+      --fuerte: var(--coral-f);
+    }
+
+    [data-c="3"] {
+      --bloque: var(--manteca);
+      --fuerte: var(--manteca-f);
+    }
+
+    [data-c="4"] {
+      --bloque: var(--menta);
+      --fuerte: var(--menta-f);
+    }
+
+    [data-c="5"] {
+      --bloque: var(--celeste);
+      --fuerte: var(--celeste-f);
+    }
+
+    .ico {
+      display: block;
+      flex: none;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      background: var(--fuerte);
+    }
+
+    [data-c="2"] .ico {
+      border-radius: .8rem;
+      transform: rotate(10deg);
+    }
+
+    [data-c="3"] .ico {
+      border-radius: 0;
+      clip-path: polygon(50% 6%, 96% 92%, 4% 92%);
+    }
+
+    [data-c="4"] .ico {
+      border-radius: .35rem;
+      transform: rotate(45deg) scale(.78);
+    }
+
+    [data-c="5"] .ico {
+      height: 1.2rem;
+      margin: .6rem 0;
+      border-radius: 1.2rem 1.2rem 0 0;
+    }
+
+    /* ============ TARJETAS ============ */
+    .tarjetas {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .75rem;
+    }
+
+    .tarjeta {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: 7.75rem;
+      padding: 1rem;
+      margin: 0;
+      border: 0;
+      border-radius: 1.25rem;
+      background: var(--bloque);
+      color: var(--texto);
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform .15s ease;
+    }
+
+    .tarjeta .t {
+      font: 700 clamp(1rem, 4.4vw, 1.2rem)/1.15 var(--titulos);
+      letter-spacing: -.02em;
+      overflow-wrap: anywhere;
+    }
+
+    .tarjeta::after {
+      content: "+";
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      display: grid;
+      place-items: center;
+      width: 1.9rem;
+      height: 1.9rem;
+      border-radius: 50%;
+      background: var(--chip);
+      font: 500 1.3rem/1 var(--cuerpo);
+    }
+
+    .tarjeta:active {
+      transform: scale(.98);
+    }
+
+    @media (hover: hover) {
+      .tarjeta:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    .tarjeta:focus-visible,
+    .cerrar:focus-visible {
+      outline: 3px solid var(--texto);
+      outline-offset: 3px;
+    }
+
+    /* ============ MODALES ============ */
+    dialog.modal {
+      position: fixed;
+      inset: 0;
+      width: auto;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      overflow: clip;
+      background: transparent;
+      color: var(--texto);
+    }
+
+    dialog.modal[open] {
+      display: flex;
+      align-items: flex-end;
+    }
+
+    dialog.modal::backdrop {
+      background: rgba(37, 32, 47, .5);
+      opacity: 0;
+      transition: opacity .3s ease;
+    }
+
+    dialog.modal.abierto::backdrop {
+      opacity: 1;
+    }
+
+    .hoja {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: calc(100% - 2.5rem - env(safe-area-inset-top, 0px));
+      background: var(--bloque);
+      border-radius: 1.75rem 1.75rem 0 0;
+      overflow: hidden;
+      transform: translateY(100%);
+      transition: transform .3s;
+    }
+
+    dialog.modal.abierto .hoja {
+      transform: none;
+    }
+
+    .cab {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      flex: none;
+      padding: .9rem 1rem .9rem 1.25rem;
+      border-bottom: 1px solid rgba(51, 45, 58, .12);
+    }
+
+    .cab h2 {
+      flex: 1;
+      margin: 0;
+      font: 800 clamp(1.35rem, 5.6vw, 1.7rem)/1.1 var(--titulos);
+      letter-spacing: -.025em;
+      overflow-wrap: anywhere;
+    }
+
+    .cerrar {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: var(--chip);
+      color: inherit;
+      font: 500 1.7rem/1 var(--cuerpo);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cuerpo {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding: 1.25rem 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px));
+    }
+
+    .contenido> :first-child {
+      margin-top: 0;
+    }
+
+    .contenido> :last-child {
+      margin-bottom: 0;
+    }
+
+    @media (min-width: 700px) {
+      dialog.modal[open] {
+        align-items: center;
+        justify-content: center;
+      }
+
+      .hoja {
+        width: min(40rem, calc(100% - 3rem));
+        height: auto;
+        max-height: min(86vh, 48rem);
+        border-radius: 1.75rem;
+        opacity: 0;
+        transform: translateY(1rem);
+        transition: transform .3s ease, opacity .3s ease;
+      }
+
+      dialog.modal.abierto .hoja {
+        opacity: 1;
+      }
+    }
+
+    /* ============ COMPONENTES DE CONTENIDO ============ */
+    .contenido h3 {
+      margin: 1.75rem 0 .5rem;
+      font: 700 1.35rem/1.25 var(--titulos);
+      letter-spacing: -.015em;
+    }
+
+    .contenido h4 {
+      margin: 1.25rem 0 .25rem;
+      font: 700 1rem/1.4 var(--cuerpo);
+      color: var(--suave);
+    }
+
+    .contenido p {
+      margin: 0 0 1rem;
+    }
+
+    .contenido ul,
+    .contenido ol {
+      margin: 0 0 1rem;
+      padding-left: 1.3rem;
+    }
+
+    .contenido li {
+      margin-bottom: .45rem;
+    }
+
+    .contenido li::marker {
+      color: var(--texto);
+      font-weight: 700;
+    }
+
+    .destacado {
+      margin: 1.25rem 0;
+      padding: 1rem 1.1rem;
+      border-radius: 1rem;
+      background: var(--chip);
+      font: 600 1.2rem/1.4 var(--titulos);
+      letter-spacing: -.01em;
+    }
+
+    .destacado small {
+      display: block;
+      margin-top: .4rem;
+      font: 400 .95rem/1.5 var(--cuerpo);
+      letter-spacing: 0;
+      color: var(--suave);
+    }
+
+    figure {
+      margin: 1.5rem 0;
+    }
+
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 1rem;
+    }
+
+    figcaption {
+      margin-top: .5rem;
+      color: var(--suave);
+      font-size: .9rem;
+    }
+
+    a {
+      color: var(--texto);
+      text-decoration-thickness: 2px;
+      text-underline-offset: .22em;
+      text-decoration-color: var(--fuerte, var(--coral-f));
+    }
+
+    a:focus-visible {
+      outline: 3px solid var(--texto);
+      outline-offset: 2px;
+      border-radius: 2px;
+    }
+
+    .enlace {
+      display: inline-block;
+      margin: .25rem 0 1rem;
+      padding: .55rem 1.1rem;
+      border-radius: 99px;
+      background: var(--texto);
+      color: var(--fondo);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .pendiente {
+      color: var(--suave);
+    }
+
+    .contenido .mas {
+      margin: 2rem 0 0;
+    }
+
+    .mas a {
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .tarjeta,
+      .hoja,
+      dialog.modal::backdrop {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!--
+=====================================================================
+CÓMO ACTUALIZAR ESTA PÁGINA
+- Cada espacio tiene DOS partes: una tarjeta (<button class="tarjeta">) en
+  <div class="tarjetas"> y una ventana (<dialog class="modal">) más abajo.
+  Se vinculan por el id: data-abre="practica" en la tarjeta = id="practica" en el dialog.
+- Para agregar un espacio nuevo: copiá la tarjeta y el dialog completos, cambiá
+  el id, los títulos y data-c (1 a 5 = lavanda, coral, manteca, menta, celeste).
+- Para cargar contenido: dentro de <div class="contenido"> del dialog,
+  borrá la línea <p class="pendiente"> y pegá cualquiera de estos componentes:
+
+  Título y subtítulo:   <h3>Título</h3>   <h4>Subtítulo</h4>
+  Párrafo:              <p>Texto…</p>
+  Lista:                <ul><li>Punto</li><li>Punto</li></ul>
+  Lista numerada:       <ol><li>Paso</li></ol>
+  Concepto destacado:   <p class="destacado">Concepto<small>Aclaración breve</small></p>
+  Imagen / infografía:  <figure><img src="URL-de-la-imagen" alt="Descripción de la imagen"><figcaption>Epígrafe opcional</figcaption></figure>
+  Enlace en el texto:   <a href="https://..." target="_blank" rel="noopener">Texto del enlace</a>
+  Enlace como botón:    <a class="enlace" href="https://..." target="_blank" rel="noopener">Texto del botón</a>
+
+- INSTAGRAM: el enlace del final de cada ventana se cambia en un solo lugar,
+  la línea INSTAGRAM_URL al comienzo del bloque de JavaScript. Reemplazá REEMPLAZAR-USUARIO-DE-LA-CATEDRA.
+- Para abrir una ventana directo desde un enlace: la-direccion-de-la-pagina#practica
+- Las imágenes deben estar alojadas en algún sitio con URL pública
+  (o pegadas dentro del HTML como data URI).
+- Los colores y las tipografías se cambian al comienzo del bloque <style>.
+=====================================================================
+-->
+  <main>
+    <header>
+      <div class="formas" aria-hidden="true"><span class="f1"></span><span class="f2"></span><span class="f3"></span>
+      </div>
+      <p class="catedra">Cátedra de</p>
+      <h1>Orientación Vocacional y Ocupacional</h1>
+      <p class="facultad">Facultad de Psicología, Universidad de Buenos Aires</p>
+      <p class="intro">¡Conocé nuestras propuestas educativas!</p>
+    </header>
+
+    <div class="tarjetas">
+      <button type="button" class="tarjeta" data-c="1" data-abre="materia" aria-haspopup="dialog"
+        aria-controls="materia">
+        <span class="ico" aria-hidden="true"></span>
+        <span class="t">Materia electiva</span>
+      </button>
+      <button type="button" class="tarjeta" data-c="2" data-abre="practica" aria-haspopup="dialog"
+        aria-controls="practica">
+        <span class="ico" aria-hidden="true"></span>
+        <span class="t">Práctica Profesional</span>
+      </button>
+      <button type="button" class="tarjeta" data-c="3" data-abre="investigacion" aria-haspopup="dialog"
+        aria-controls="investigacion">
+        <span class="ico" aria-hidden="true"></span>
+        <span class="t">Investigación</span>
+      </button>
+      <button type="button" class="tarjeta" data-c="4" data-abre="actividades" aria-haspopup="dialog"
+        aria-controls="actividades">
+        <span class="ico" aria-hidden="true"></span>
+        <span class="t">Actividades</span>
+      </button>
+    </div>
+  </main>
+
+  <dialog class="modal" id="materia" data-c="1" aria-labelledby="materia-titulo">
+    <div class="hoja">
+      <div class="cab">
+        <span class="ico" aria-hidden="true"></span>
+        <h2 id="materia-titulo">Materia electiva</h2>
+        <button type="button" class="cerrar" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="cuerpo">
+        <div class="contenido">
+          <p>La materia Orientación Vocacional y Ocupacinal forma parte de las materias electivas del Ciclo de Formación
+            Profesional y pertenece a las áreas Educacional y Trabajo.</p>
+          <h3>¿Cómo se cursa?</h3>
+          <p>La materia incluye tres instancias:</p>
+          <ul>
+            <li><strong>Clases teóricas:</strong> desarrollo de los contenidos y fundamentos conceptuales.</li>
+            <li><strong>Trabajos prácticos:</strong> preparación y supervisión del trabajo de campo.</li>
+            <li><strong>Trabajo de campo:</strong> realización de un proceso de orientación vocacional con estudiantes
+              de escuelas secundarias públicas que participan voluntariamente. Consiste en tres entrevistas, fuera del
+              horario de las comisiones de prácticos, bajo supervisión docente.</li>
+          </ul>
+
+          <h3>¿Cómo se evalúa?</h3>
+          <ul>
+            <li><strong>Primer informe:</strong> incluye una pregunta teórica individual y un análisis grupal del
+              registro de la primera entrevista.</li>
+            <li><strong>Segundo informe:</strong> análisis individual del proceso completo de orientación.</li>
+            <li><strong>Coloquio individual:</strong> instancia final de reflexión sobre los aprendizajes y la
+              experiencia de cursada.</li>
+          </ul>
+          <p class="mas"><a data-instagram href="https://www.instagram.com/REEMPLAZAR-USUARIO-DE-LA-CATEDRA/"
+              target="_blank" rel="noopener">Ver más en Instagram <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="practica" data-c="2" aria-labelledby="practica-titulo">
+    <div class="hoja">
+      <div class="cab">
+        <span class="ico" aria-hidden="true"></span>
+        <h2 id="practica-titulo">Práctica Profesional</h2>
+        <button type="button" class="cerrar" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="cuerpo">
+        <div class="contenido">
+          <p>La Práctica Profesional en Orientación Vocacional y Ocupacional (Cód. 100) forma parte de las áreas Educacional y Trabajo.</p>
+          <p>Propone una experiencia de formación en la que los estudiantes conocen distintas problemáticas del campo y
+            se entrenan en el diseño e implementación de intervenciones, articulando los conocimientos teóricos con la
+            práctica profesional.</p>
+
+          <h3>¿Dónde se realizan las prácticas?</h3>
+          <p>Las actividades se desarrollan en la Dirección de Orientación al Estudiante (DOE) de la UBA y en el
+            Servicio de Orientación Vocacional y Ocupacional de la Facultad de Psicología. También se realizan
+            intervenciones en escuelas secundarias públicas.</p>
+
+          <h3>¿Qué actividades se realizan?</h3>
+          <p>A lo largo de la cursada, los estudiantes participan en distintas propuestas de orientación:</p>
+          <ul>
+            <li><strong>Talleres de inserción laboral:</strong> dirigidos a estudiantes de los últimos años de la
+              escuela secundaria.</li>
+            <li><strong>Talleres sobre la transición a los estudios superiores y el trabajo:</strong> espacios de
+              reflexión e información sobre proyectos de futuro.</li>
+            <li><strong>Actividades optativas:</strong> observación y realización de entrevistas individuales y
+              participación en grupos de orientación vocacional.</li>
+          </ul>
+          <p>En estas experiencias, los estudiantes se entrenan en distintos roles: observación, moderación y
+            coordinación de grupos, diseño de actividades e implementación de intervenciones.</p>
+
+          <h3>¿Cómo se organiza la cursada?</h3>
+          <p>La práctica tiene una duración cuatrimestral y una carga de seis horas semanales:</p>
+          <ul>
+            <li><strong>4 horas de tutoría:</strong> preparación, diseño, desarrollo y supervisión de las
+              intervenciones.</li>
+            <li><strong>2 horas de articulación teórico-práctica:</strong> trabajo sobre los marcos conceptuales que
+              orientan las experiencias.</li>
+          </ul>
+
+          <h3>¿Cómo se evalúa?</h3>
+          <p>La evaluación es continua y contempla la participación, el compromiso y las producciones realizadas durante
+            la cursada. Incluye dos instancias parciales y un coloquio final integrador.</p>
+          <p class="mas"><a data-instagram href="https://www.instagram.com/REEMPLAZAR-USUARIO-DE-LA-CATEDRA/"
+              target="_blank" rel="noopener">Ver Instagram <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="investigacion" data-c="3" aria-labelledby="investigacion-titulo">
+    <div class="hoja">
+      <div class="cab">
+        <span class="ico" aria-hidden="true"></span>
+        <h2 id="investigacion-titulo">Investigación</h2>
+        <button type="button" class="cerrar" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="cuerpo">
+        <div class="contenido">
+          <p class="pendiente">Contenido en preparación.</p>
+          <p class="mas"><a data-instagram href="https://www.instagram.com/REEMPLAZAR-USUARIO-DE-LA-CATEDRA/"
+              target="_blank" rel="noopener">Ver Instagram <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="actividades" data-c="4" aria-labelledby="actividades-titulo">
+    <div class="hoja">
+      <div class="cab">
+        <span class="ico" aria-hidden="true"></span>
+        <h2 id="actividades-titulo">Actividades</h2>
+        <button type="button" class="cerrar" aria-label="Cerrar">&times;</button>
+      </div>
+      <div class="cuerpo">
+        <div class="contenido">
+          <p class="pendiente">Contenido en preparación.</p>
+          <p class="mas"><a data-instagram href="https://www.instagram.com/REEMPLAZAR-USUARIO-DE-LA-CATEDRA/"
+              target="_blank" rel="noopener">Ver Instagram <span aria-hidden="true">↗</span></a></p>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    (function () {
+      /* Cambiá acá el enlace de Instagram de la Cátedra (se aplica a todas las ventanas). */
+      var INSTAGRAM_URL = "https://www.instagram.com/REEMPLAZAR-USUARIO-DE-LA-CATEDRA/";
+
+      var DUR = 300; /* ms, igual que la transición del CSS */
+      var reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
+      var scrollY = 0, activo = null;
+
+      document.querySelectorAll("a[data-instagram]").forEach(function (a) { a.href = INSTAGRAM_URL; });
+
+      /* Bloquea el scroll del fondo y recuerda la posición para volver a ella */
+      function bloquear() {
+        var b = document.body, barra = window.innerWidth - document.documentElement.clientWidth;
+        scrollY = window.pageYOffset;
+        b.style.position = "fixed"; b.style.top = -scrollY + "px"; b.style.left = "0"; b.style.right = "0";
+        if (barra > 0) b.style.paddingRight = barra + "px";
+      }
+      function liberar() {
+        var b = document.body;
+        b.style.position = ""; b.style.top = ""; b.style.left = ""; b.style.right = ""; b.style.paddingRight = "";
+        window.scrollTo(0, scrollY);
+      }
+
+      function abrir(dlg) {
+        if (!dlg || activo) return;
+        activo = dlg; dlg._cerrando = false;
+        bloquear();
+        dlg.showModal();
+        dlg.scrollTop = 0; dlg.scrollLeft = 0; /* el dialog nunca debe quedar desplazado */
+        dlg.querySelector(".cuerpo").scrollTop = 0;
+        void dlg.offsetWidth; /* fija el estado inicial antes de animar */
+        dlg.classList.add("abierto");
+      }
+      function terminar(dlg) {
+        dlg.classList.remove("abierto");
+        dlg._cerrando = false;
+        if (dlg.open) dlg.close();
+        if (activo === dlg) { activo = null; liberar(); }
+      }
+      function cerrar(dlg) {
+        if (!dlg.open || dlg._cerrando) return;
+        dlg._cerrando = true;
+        dlg.classList.remove("abierto");
+        if (reducir.matches) { terminar(dlg); return; }
+        var hoja = dlg.querySelector(".hoja"), hecho = false;
+        function fin() { if (hecho) return; hecho = true; hoja.removeEventListener("transitionend", alFin); terminar(dlg); }
+        function alFin(e) { if (e.target === hoja && e.propertyName === "transform") fin(); }
+        hoja.addEventListener("transitionend", alFin);
+        setTimeout(fin, DUR + 80);
+      }
+
+      document.querySelectorAll("[data-abre]").forEach(function (b) {
+        b.addEventListener("click", function () { abrir(document.getElementById(b.getAttribute("data-abre"))); });
+      });
+
+      document.querySelectorAll("dialog.modal").forEach(function (dlg) {
+        var inicio = null;
+        /* Cierra al tocar fuera solo si el toque empezó y terminó fuera de la hoja */
+        dlg.addEventListener("pointerdown", function (e) { inicio = e.target; });
+        dlg.addEventListener("click", function (e) { if (e.target === dlg && inicio === dlg) cerrar(dlg); inicio = null; });
+        dlg.addEventListener("cancel", function (e) { e.preventDefault(); cerrar(dlg); });
+        dlg.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.preventDefault(); cerrar(dlg); } });
+        dlg.querySelector(".cerrar").addEventListener("click", function () { cerrar(dlg); });
+        dlg.addEventListener("close", function () { if (activo === dlg) terminar(dlg); });
+      });
+
+      /* Abre la ventana indicada en la dirección (ej: ...#practica) */
+      function desdeHash() {
+        var id = decodeURIComponent(location.hash.slice(1));
+        var d = id && document.getElementById(id);
+        if (d && d.tagName === "DIALOG") abrir(d);
+      }
+      window.addEventListener("hashchange", desdeHash);
+      desdeHash();
+    })();
+  </script>
+</body>
+
+</html>
