@@ -305,7 +305,7 @@
       border-radius: 1.75rem 1.75rem 0 0;
       overflow: hidden;
       transform: translateY(100%);
-      transition: transform .3s;
+      transition: transform .3s cubic-bezier(.2, .8, .2, 1);
     }
 
     dialog.modal.abierto .hoja {
@@ -450,6 +450,106 @@
       font-size: .9rem;
     }
 
+    /* ============ FOTOS (una composición por espacio; ver guía de edición) ============ */
+    .fotos {
+      margin: 1.4rem 0 1.75rem;
+    }
+
+    .foto {
+      margin: 0;
+    }
+
+    .foto img,
+    .foto-vacia {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 1rem;
+    }
+
+    .fotos.collage {
+      img {
+        border: #c4b0f5 4px solid;
+      }
+
+      &.dos {
+        img {
+          border: #ff9c85 4px solid;
+        }
+      }
+    }
+
+    .foto-vacia {
+      display: grid;
+      place-items: center;
+      padding: .5rem;
+      text-align: center;
+      background: var(--chip);
+      border: 2px dashed var(--fuerte);
+      font-size: .8rem;
+      line-height: 1.3;
+      color: var(--suave);
+    }
+
+    .fotos.sola .foto {
+      aspect-ratio: 16 / 10;
+    }
+
+    .fotos.collage {
+      position: relative;
+      aspect-ratio: 1 / .74;
+      max-width: 28rem;
+      margin: 1.6rem auto 1.9rem;
+    }
+
+    .collage .foto {
+      position: absolute;
+    }
+
+    .collage .f1 {
+      left: 0;
+      top: 0;
+      width: 56%;
+      aspect-ratio: 4 / 5;
+      transform: rotate(-2deg);
+      z-index: 1;
+    }
+
+    .collage .f2 {
+      right: 0;
+      top: 5%;
+      width: 46%;
+      aspect-ratio: 5 / 4;
+      transform: rotate(3deg);
+      z-index: 2;
+    }
+
+    .collage .f3 {
+      right: 4%;
+      bottom: 0;
+      width: 44%;
+      aspect-ratio: 4 / 3;
+      transform: rotate(-3deg);
+      z-index: 3;
+    }
+
+    /* variante de dos fotos (Práctica Profesional) */
+    .fotos.collage.dos {
+      aspect-ratio: 1 / .76;
+    }
+
+    .collage.dos .f1 {
+      width: 58%;
+    }
+
+    .collage.dos .f2 {
+      top: auto;
+      bottom: 0;
+      width: 48%;
+      aspect-ratio: 5 / 4;
+    }
+
     a {
       color: var(--texto);
       text-decoration-thickness: 2px;
@@ -518,8 +618,14 @@ CÓMO ACTUALIZAR ESTA PÁGINA
   Enlace en el texto:   <a href="https://..." target="_blank" rel="noopener">Texto del enlace</a>
   Enlace como botón:    <a class="enlace" href="https://..." target="_blank" rel="noopener">Texto del botón</a>
 
+- FOTOS: cada ventana ya tiene sus lugares reservados (cuadros punteados con el nombre del
+  espacio y el número de foto). Para cargar una foto, reemplazá el <div class="foto-vacia">…</div>
+  por <img src="URL-de-la-foto" alt="Descripción de la foto"> dentro del mismo <figure>,
+  respetando el orden (foto 1, 2, 3). Las fotos se recortan para llenar su lugar:
+  collage de Materia electiva (1 vertical, 2 y 3 apaisadas), collage de Práctica Profesional
+  (1 vertical, 2 apaisada) y una apaisada en Investigación y Actividades.
 - INSTAGRAM: el enlace del final de cada ventana se cambia en un solo lugar,
-  la línea INSTAGRAM_URL al comienzo del bloque de JavaScript. Reemplazá catedraovo.
+  la línea INSTAGRAM_URL al comienzo del bloque de JavaScript. Reemplazá REEMPLAZAR-USUARIO-DE-LA-CATEDRA.
 - Para abrir una ventana directo desde un enlace: la-direccion-de-la-pagina#practica
 - Las imágenes deben estar alojadas en algún sitio con URL pública
   (o pegadas dentro del HTML como data URI).
@@ -540,7 +646,7 @@ CÓMO ACTUALIZAR ESTA PÁGINA
       <button type="button" class="tarjeta" data-c="1" data-abre="materia" aria-haspopup="dialog"
         aria-controls="materia">
         <span class="ico" aria-hidden="true"></span>
-        <span class="t">Materia electiva</span>
+        <span class="t">Materia Electiva</span>
       </button>
       <button type="button" class="tarjeta" data-c="2" data-abre="practica" aria-haspopup="dialog"
         aria-controls="practica">
@@ -555,7 +661,7 @@ CÓMO ACTUALIZAR ESTA PÁGINA
       <button type="button" class="tarjeta" data-c="4" data-abre="actividades" aria-haspopup="dialog"
         aria-controls="actividades">
         <span class="ico" aria-hidden="true"></span>
-        <span class="t">Actividades</span>
+        <span class="t">Posgrado</span>
       </button>
     </div>
   </main>
@@ -564,33 +670,38 @@ CÓMO ACTUALIZAR ESTA PÁGINA
     <div class="hoja">
       <div class="cab">
         <span class="ico" aria-hidden="true"></span>
-        <h2 id="materia-titulo">Materia electiva</h2>
+        <h2 id="materia-titulo">Materia Electiva</h2>
         <button type="button" class="cerrar" aria-label="Cerrar">&times;</button>
       </div>
       <div class="cuerpo">
         <div class="contenido">
-          <p>La materia Orientación Vocacional y Ocupacinal forma parte de las materias electivas del Ciclo de Formación
-            Profesional y pertenece a las áreas Educacional y Trabajo.</p>
+          <p>La materia Orientación Vocacional y Ocupacional forma parte de las materias electivas del Ciclo de
+            Formación Profesional y pertenece a las áreas Educacional y Trabajo</p>
+
+          <div class="fotos collage">
+            <!-- FOTO 1 de 3 (Materia electiva): reemplazar el div.foto-vacia por <img src="URL-de-la-foto" alt="Descripción de la foto"> -->
+            <figure class="foto f1"><img src="./materia-electiva-1.jpeg"></figure>
+            <!-- FOTO 2 de 3 (Materia electiva): reemplazar el div.foto-vacia por <img src="URL-de-la-foto" alt="Descripción de la foto"> -->
+            <figure class="foto f2"><img src="./materia-electiva-2.jpeg"></figure>
+            <!-- FOTO 3 de 3 (Materia electiva): reemplazar el div.foto-vacia por <img src="URL-de-la-foto" alt="Descripción de la foto"> -->
+            <figure class="foto f3"><img src="./materia-electiva-3.jpeg"></figure>
+          </div>
+
           <h3>¿Cómo se cursa?</h3>
           <p>La materia incluye tres instancias:</p>
           <ul>
             <li><strong>Clases teóricas:</strong> desarrollo de los contenidos y fundamentos conceptuales.</li>
             <li><strong>Trabajos prácticos:</strong> preparación y supervisión del trabajo de campo.</li>
             <li><strong>Trabajo de campo:</strong> realización de un proceso de orientación vocacional con estudiantes
-              de escuelas secundarias públicas que participan voluntariamente. Consiste en tres entrevistas, fuera del
-              horario de las comisiones de prácticos, bajo supervisión docente.</li>
+              de escuelas secundarias públicas que participan voluntariamente. Consiste en tres entrevistas dentro del
+              horario de la cursada.</li>
           </ul>
 
           <h3>¿Cómo se evalúa?</h3>
-          <ul>
-            <li><strong>Primer informe:</strong> incluye una pregunta teórica individual y un análisis grupal del
-              registro de la primera entrevista.</li>
-            <li><strong>Segundo informe:</strong> análisis individual del proceso completo de orientación.</li>
-            <li><strong>Coloquio individual:</strong> instancia final de reflexión sobre los aprendizajes y la
-              experiencia de cursada.</li>
-          </ul>
-          <p class="mas"><a data-instagram href="https://www.instagram.com/catedraovo/"
-              target="_blank" rel="noopener">Ver más en Instagram <span aria-hidden="true">↗</span></a></p>
+          <p>Un informe grupal y un informe individual elaborados a partir de las entrevistas y el proceso realizado.
+          </p>
+          <p class="mas"><a data-instagram href="https://www.instagram.com/catedraovo/" target="_blank"
+              rel="noopener">Ver más en Instagram <span aria-hidden="true">↗</span></a></p>
         </div>
       </div>
     </div>
@@ -605,15 +716,22 @@ CÓMO ACTUALIZAR ESTA PÁGINA
       </div>
       <div class="cuerpo">
         <div class="contenido">
-          <p>La Práctica Profesional en Orientación Vocacional y Ocupacional (Cód. 100) forma parte de las áreas Educacional y Trabajo.</p>
-          <p>Propone una experiencia de formación en la que los estudiantes conocen distintas problemáticas del campo y
-            se entrenan en el diseño e implementación de intervenciones, articulando los conocimientos teóricos con la
-            práctica profesional.</p>
+          <p>La Práctica Profesional en Orientación Vocacional y Ocupacional (Cód. 100) forma parte de las áreas
+            Educacional y Trabajo.</p>
+          <p>Propone una instancia de formación para intervenciones grupales en orientación. Los estudiantes aprenden a
+            planificar un proceso de intervención en orientación, diseñar las estrategias de intervención y a
+            implementar un taller de orientación (transición y orientación laboral).</p>
+
+          <div class="fotos collage dos">
+            <!-- FOTO 1 de 2 (Práctica Profesional): reemplazar el div.foto-vacia por <img src="URL-de-la-foto" alt="Descripción de la foto"> -->
+            <figure class="foto f1"><img src="./practica-1.jpeg"></figure>
+            <!-- FOTO 2 de 2 (Práctica Profesional): reemplazar el div.foto-vacia por <img src="URL-de-la-foto" alt="Descripción de la foto"> -->
+            <figure class="foto f2"><img src="./practica-2.jpeg"></figure>
+          </div>
 
           <h3>¿Dónde se realizan las prácticas?</h3>
-          <p>Las actividades se desarrollan en la Dirección de Orientación al Estudiante (DOE) de la UBA y en el
-            Servicio de Orientación Vocacional y Ocupacional de la Facultad de Psicología. También se realizan
-            intervenciones en escuelas secundarias públicas.</p>
+          <p>Se cursa en la Dirección de Orientación al Estudiante (DOE) de la UBA en artculación con el
+            Servicio de Orientación Vocacional y Ocupacional de la Facultad de Psicología.</p>
 
           <h3>¿Qué actividades se realizan?</h3>
           <p>A lo largo de la cursada, los estudiantes participan en distintas propuestas de orientación:</p>
@@ -640,8 +758,8 @@ CÓMO ACTUALIZAR ESTA PÁGINA
           <h3>¿Cómo se evalúa?</h3>
           <p>La evaluación es continua y contempla la participación, el compromiso y las producciones realizadas durante
             la cursada. Incluye dos instancias parciales y un coloquio final integrador.</p>
-          <p class="mas"><a data-instagram href="https://www.instagram.com/catedraovo/"
-              target="_blank" rel="noopener">Ver más en Instagram <span aria-hidden="true">↗</span></a></p>
+          <p class="mas"><a href="http://academica.psi.uba.ar/Psi/Ver521.php?catedra=100&anio=2026&cuatrimestre=2"
+              target="_blank" rel="noopener">Ver más información <span aria-hidden="true">↗</span></a></p>
         </div>
       </div>
     </div>
@@ -655,48 +773,31 @@ CÓMO ACTUALIZAR ESTA PÁGINA
         <button type="button" class="cerrar" aria-label="Cerrar">&times;</button>
       </div>
       <div class="cuerpo">
+        <h3>Proyecto UBANEX: Orientación Vocacional y Ocupacional para jóvenes de orquestas y coros infantiles y
+          juveniles</h3>
         <div class="contenido">
-                    <p><strong>Orientación Vocacional y Ocupacional para jóvenes de orquestas y coros infantiles y
-              juveniles</strong></p>
-
-          <p>Es un
-            proyecto de investigación que busca conocer las experiencias de los jóvenes que participan en estas
-            agrupaciones musicales, así como sus expectativas y desafíos en relación con su futuro académico y
-            laboral.</p>
-
+          <div class="fotos sola">
+            <!-- FOTO 1 de 1 (Investigación): reemplazar el div.foto-vacia por <img src="URL-de-la-foto" alt="Descripción de la foto"> -->
+            <figure class="foto f1">
+              <img src="./ubanex.jpeg" alt="Investigación · foto 1 de 1">
+            </figure>
+          </div>
+          <h3>Ganar experiencia para trabajar con juventudes</h3>
+          <p>Desde un enfoque educativo, preventivo y de promoción de la salud en el ámbito comunitario podrás explorar
+            e
+            intervenir en orquestas y coros.
+          </p>
+          <p>Los talleres tienen como objetivo contribuir con la elaboración de
+            proyectos de vida, de estudio y trabajo de las juventudes participantes, acompañarlas en la construcción de
+            herramientas para afrontar las transiciones y lograr inserciones sociales de calidad en los ámbitos
+            educativo, laboral y otros que resulten significativos. </p>
           <h3>Nuestra propuesta</h3>
-          <ul>
-            <li>Afianzar y profundizar acciones de extensión a partir de
-              realizar una Práctica Social Educativa que articule contenidos
-              curriculares de la Licenciatura para colaborar con la resolución
-              de situaciones problemáticas de la comunidad.</li>
-            <li>Trabajar con juventudes desde un enfoque educativo,
-              preventivo y de promoción de la salud en el ámbito
-              comunitario.</li>
-          </ul>
+          <p> Te invitamos a conocer las
+            problemáticas de estas poblaciones, diseñar y planificar actividades de orientecion e intervenir en la
+            comunidad.</p>
 
-          <h3>Ensayando el rol profesional</h3>
-          <p>Te invitamos a articular los contenidos teóricos de
-            Orientación Vocacional y Ocupacional con la práctica y la
-            acción comunitaria. Podrás participar en el diseño e
-            intervención en las actividades presenciales y virtuales que
-            se realizan con la comunidad, construyendo el rol
-            profesional en el ámbito de la orientación.</p>
-
-          <h3>Acompañamiento a jóvenes</h3>
-          <p>Generamos espacios de reflexión para que los/as
-            jóvenes valoren la experiencia en las orquestas y coros
-            y puedan articularla con sus proyectos de vida, en un
-            momento complejo como es la transición de la escuela
-            al mundo adulto.</p>
-
-          <h3>Talleres para docentes</h3>
-          <p>Trabajamos con docentes y referentes acercando
-            herramientas sobre la temática de orientación para
-            que acompañen a los/as jóvenes en la construcción
-            de sus proyectos de vida.</p>
-          <p class="mas"><a data-instagram href="https://www.instagram.com/catedraovo/"
-              target="_blank" rel="noopener">Ver más en Instagram <span aria-hidden="true">↗</span></a></p>
+          <p class="mas"><a href="https://drive.google.com/file/d/1hxTaeCf9bn0-lLEBDXBrqJ3kiKrnhcUC/view"
+              target="_blank" rel="noopener">Ver más información <span aria-hidden="true">↗</span></a></p>
         </div>
       </div>
     </div>
@@ -706,14 +807,40 @@ CÓMO ACTUALIZAR ESTA PÁGINA
     <div class="hoja">
       <div class="cab">
         <span class="ico" aria-hidden="true"></span>
-        <h2 id="actividades-titulo">Actividades</h2>
+        <h2 id="actividades-titulo">Posgrado</h2>
         <button type="button" class="cerrar" aria-label="Cerrar">&times;</button>
       </div>
       <div class="cuerpo">
         <div class="contenido">
-          <p class="pendiente">Contenido en preparación.</p>
-          <p class="mas"><a data-instagram href="https://www.instagram.com/catedraovo/"
-              target="_blank" rel="noopener">Ver más en Instagram <span aria-hidden="true">↗</span></a></p>
+          <h3>Programa de Actualización en Psicología de la Orientación</h3>
+          <p>
+            El Programa de Actualización en Psicología de la Orientación de la Facultad de Psicología de la UBA está
+            pensada para aquellos/as que quieren tener herramientas de orientación vocacional y ocupacional.
+
+          </p>
+
+          <p>Los seminarios del Programa brindan conocimiento y acercan a los participantes a reconocer problemáticas
+          especificas de la orientacion. Permiten conocer y construir técnicas de intervención e implementar programas
+          y proyectos en orientación.</p>
+          
+          <ul>
+            <li>Cursada totalmente virtual, con encuentros sincrónicos y actividades en el campus.</li>
+            <li>Consta de 7 seminarios que recorren de manera interdisciplinaria el amplio abanico de temáticas
+              vinculadas a la orientación.</li>
+            <li>Están abiertos a profesionales con título de grado.</li>
+          </ul>
+
+
+          <div class="fotos sola">
+            <!-- FOTO 1 de 1 (Actividades): reemplazar el div.foto-vacia por <img src="URL-de-la-foto" alt="Descripción de la foto"> -->
+            <figure class="foto f1">
+              <img src="./posgrado.jpeg" alt="Posgrado · foto 1 de 1">
+            </figure>
+          </div>
+          
+          <p class="mas"><a
+              href="https://www.psi.uba.ar/posgrado.php?var=posgrado2027/actualizacion/orientacion/index.php"
+              target="_blank" rel="noopener">Ver más información <span aria-hidden="true">↗</span></a></p>
         </div>
       </div>
     </div>
@@ -722,7 +849,7 @@ CÓMO ACTUALIZAR ESTA PÁGINA
   <script>
     (function () {
       /* Cambiá acá el enlace de Instagram de la Cátedra (se aplica a todas las ventanas). */
-      var INSTAGRAM_URL = "https://www.instagram.com/catedraovo/";
+      var INSTAGRAM_URL = "https://www.instagram.com/REEMPLAZAR-USUARIO-DE-LA-CATEDRA/";
 
       var DUR = 300; /* ms, igual que la transición del CSS */
       var reducir = window.matchMedia("(prefers-reduced-motion: reduce)");
